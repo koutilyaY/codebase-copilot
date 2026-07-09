@@ -262,56 +262,6 @@ shipped:
   corpus and would not scale to a large codebase without moving to an
   approximate index (FAISS IVF/HNSW) or a managed vector database.
 
-## Design FAQ
-
-**How does the verifier distinguish "real span, not actually retrieved for
-this request" from "real span that was retrieved"?**
-`app/graph/nodes/verify_citations.py` builds two separate things. First, a
-`GlobalCitableIndex`, built once from the *entire* corpus (every doc chunk
-boundary, every function/class definition), independent of any single
-request — this defines the universe of spans that could ever legitimately
-be cited. Second, on every request, `retrieved_keys`: the exact
-`(path, start, end)` tuples of the passages `retrieve_docs`/`search_code`
-actually returned this time, carried through the graph state as
-`retrieved_passages`. A citation only passes if its span is in *both* sets:
-present in the global index (so it's not a fabricated line range) **and**
-present in `retrieved_keys` (so it's not a real-but-irrelevant span smuggled
-in from elsewhere in the corpus). That second check is the actual anti-
-hallucination mechanism — it's the difference between "this fact exists
-somewhere in the codebase" and "this fact is what we actually showed the
-generator when it made this specific claim."
-
-**What happens when zero citations survive verification?**
-`verify_citations` never returns an answer with an unverified citation in
-it — if every citation in the raw answer fails (or the raw answer had no
-citations at all), the entire `final_answer` is replaced with a fixed safe-
-refusal message stating that there isn't enough grounded information to
-answer confidently, and the API response sets `"refused": true`. There is
-no partial-credit path where an ungrounded claim ships alongside a
-disclaimer; it's citations-that-passed-or-nothing.
-
-**Why LangGraph over a hand-rolled pipeline?**
-A `StateGraph` makes the state explicit and typed (`app/graph/state.py`)
-instead of threading arguments through a chain of function calls, which is
-what makes it cheap to insert a node like `verify_citations` — it just
-reads `raw_answer` and `retrieved_passages` off the shared state and adds
-`citations`/`final_answer` back onto it, with no changes needed to any
-other node's signature. It also gives the node trace in every response for
-free: each node is wrapped once, centrally, in `app/telemetry.py`'s
-`traced_node`, so timing and a one-line summary of what fired shows up in
-`/ask` responses without every node needing its own instrumentation code.
-
-**How would you swap in real embeddings without changing the graph shape?**
-Nothing outside `app/retrieval/doc_index.py` knows how a `DocChunk` got its
-vector. `retrieve_docs` calls `index.search(question, top_k)` and gets back
-`DocHit` objects; `DocIndex.__init__` is the only place that calls
-`TfidfVectorizer` and builds the FAISS index. Replacing the vectorizer with
-a neural embedding model (and re-fitting `.search()`'s query encoding to
-match) is a change entirely contained inside that one file — the graph
-node, the `Passage` objects it produces, and `verify_citations`'s
-span-membership check are all defined in terms of `(path, start, end)`
-citation keys and never touch the vector representation at all.
-
 ## Project layout
 
 ```
