@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+
+# Terraform (the .terraform.lock.hcl provider lock file IS committed,
+# for reproducible `terraform init` runs in CI)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# FAISS index / retrieval artifacts, if ever persisted to disk instead of
+# being rebuilt in-process at startup.
+*.faiss
+*.index
+
+.DS_Store
+.env
+.idea/
+.vscode/

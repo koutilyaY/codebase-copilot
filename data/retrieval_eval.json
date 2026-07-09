@@ -1,0 +1,672 @@
+{
+  "summary": {
+    "num_questions": 20,
+    "hit_rate_at_1": 0.8,
+    "hit_rate_at_3": 0.8,
+    "hits_at_1": 16,
+    "hits_at_3": 16,
+    "top_k": 3
+  },
+  "questions": [
+    {
+      "question": "What is the flat shipping fee and tax rate applied to an order?",
+      "expected": {
+        "path": "docs/order-service.md",
+        "start": 7,
+        "end": 17
+      },
+      "retrieved": [
+        {
+          "path": "docs/order-service.md",
+          "start": 7,
+          "end": 17,
+          "heading": "Responsibilities",
+          "score": 0.2569
+        },
+        {
+          "path": "docs/rate-limiting.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Rate Limiting Policy",
+          "score": 0.1062
+        },
+        {
+          "path": "docs/architecture-overview.md",
+          "start": 23,
+          "end": 29,
+          "heading": "Request lifecycle",
+          "score": 0.0414
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "What are the four states an order can be in?",
+      "expected": {
+        "path": "docs/order-service.md",
+        "start": 19,
+        "end": 26
+      },
+      "retrieved": [
+        {
+          "path": "docs/order-service.md",
+          "start": 19,
+          "end": 26,
+          "heading": "Order states",
+          "score": 0.2937
+        },
+        {
+          "path": "docs/order-service.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Order Service",
+          "score": 0.071
+        },
+        {
+          "path": "docs/database-schema.md",
+          "start": 19,
+          "end": 24,
+          "heading": "order_items table",
+          "score": 0.0706
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "How does the order service prevent double-charging a customer on retry?",
+      "expected": {
+        "path": "docs/order-service.md",
+        "start": 28,
+        "end": 35
+      },
+      "retrieved": [
+        {
+          "path": "docs/order-service.md",
+          "start": 28,
+          "end": 35,
+          "heading": "Idempotency",
+          "score": 0.3374
+        },
+        {
+          "path": "docs/testing-strategy.md",
+          "start": 14,
+          "end": 20,
+          "heading": "Idempotency tests",
+          "score": 0.2622
+        },
+        {
+          "path": "docs/order-service.md",
+          "start": 37,
+          "end": 44,
+          "heading": "Error handling",
+          "score": 0.1716
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "What happens to an order when the payment gateway declines the charge?",
+      "expected": {
+        "path": "docs/order-service.md",
+        "start": 37,
+        "end": 44
+      },
+      "retrieved": [
+        {
+          "path": "docs/order-service.md",
+          "start": 37,
+          "end": 44,
+          "heading": "Error handling",
+          "score": 0.3464
+        },
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 34,
+          "end": 40,
+          "heading": "Refunds",
+          "score": 0.1439
+        },
+        {
+          "path": "docs/database-schema.md",
+          "start": 1,
+          "end": 7,
+          "heading": "Database Schema",
+          "score": 0.1337
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "How is the Meridian idempotency key derived during charge authorization?",
+      "expected": {
+        "path": "docs/payment-gateway.md",
+        "start": 7,
+        "end": 14
+      },
+      "retrieved": [
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 7,
+          "end": 14,
+          "heading": "Authorization flow",
+          "score": 0.4799
+        },
+        {
+          "path": "docs/order-service.md",
+          "start": 37,
+          "end": 44,
+          "heading": "Error handling",
+          "score": 0.1325
+        },
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 16,
+          "end": 22,
+          "heading": "Retry policy",
+          "score": 0.1009
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "How many times does the payment gateway client retry a failed charge and with what backoff?",
+      "expected": {
+        "path": "docs/payment-gateway.md",
+        "start": 16,
+        "end": 22
+      },
+      "retrieved": [
+        {
+          "path": "docs/order-service.md",
+          "start": 37,
+          "end": 44,
+          "heading": "Error handling",
+          "score": 0.2829
+        },
+        {
+          "path": "docs/incident-response.md",
+          "start": 7,
+          "end": 16,
+          "heading": "Payment gateway outage",
+          "score": 0.2339
+        },
+        {
+          "path": "docs/testing-strategy.md",
+          "start": 22,
+          "end": 28,
+          "heading": "Contract tests for the payment gateway",
+          "score": 0.2286
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_3": false
+    },
+    {
+      "question": "How are incoming payment webhooks verified as authentic?",
+      "expected": {
+        "path": "docs/payment-gateway.md",
+        "start": 24,
+        "end": 32
+      },
+      "retrieved": [
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 24,
+          "end": 32,
+          "heading": "Webhooks",
+          "score": 0.1624
+        },
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 42,
+          "end": 46,
+          "heading": "Related source",
+          "score": 0.16
+        },
+        {
+          "path": "docs/architecture-overview.md",
+          "start": 9,
+          "end": 21,
+          "heading": "Services",
+          "score": 0.0846
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "Can a partial refund be issued against a charge?",
+      "expected": {
+        "path": "docs/payment-gateway.md",
+        "start": 34,
+        "end": 40
+      },
+      "retrieved": [
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 34,
+          "end": 40,
+          "heading": "Refunds",
+          "score": 0.2955
+        },
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 42,
+          "end": 46,
+          "heading": "Related source",
+          "score": 0.1375
+        },
+        {
+          "path": "docs/auth.md",
+          "start": 23,
+          "end": 30,
+          "heading": "Scopes",
+          "score": 0.0869
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "What four checks does the auth middleware perform on a bearer token?",
+      "expected": {
+        "path": "docs/auth.md",
+        "start": 14,
+        "end": 21
+      },
+      "retrieved": [
+        {
+          "path": "docs/auth.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Authentication and Authorization",
+          "score": 0.2848
+        },
+        {
+          "path": "docs/auth.md",
+          "start": 40,
+          "end": 43,
+          "heading": "Related source",
+          "score": 0.2144
+        },
+        {
+          "path": "docs/architecture-overview.md",
+          "start": 23,
+          "end": 29,
+          "heading": "Request lifecycle",
+          "score": 0.2016
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_3": false
+    },
+    {
+      "question": "What scope is required to issue a refund?",
+      "expected": {
+        "path": "docs/auth.md",
+        "start": 23,
+        "end": 30
+      },
+      "retrieved": [
+        {
+          "path": "docs/auth.md",
+          "start": 23,
+          "end": 30,
+          "heading": "Scopes",
+          "score": 0.3478
+        },
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 42,
+          "end": 46,
+          "heading": "Related source",
+          "score": 0.0813
+        },
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 34,
+          "end": 40,
+          "heading": "Refunds",
+          "score": 0.0781
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "How do clients get a new access token before the old one expires?",
+      "expected": {
+        "path": "docs/auth.md",
+        "start": 32,
+        "end": 38
+      },
+      "retrieved": [
+        {
+          "path": "docs/auth.md",
+          "start": 32,
+          "end": 38,
+          "heading": "Token refresh",
+          "score": 0.2989
+        },
+        {
+          "path": "docs/database-schema.md",
+          "start": 33,
+          "end": 38,
+          "heading": "Migration policy",
+          "score": 0.1213
+        },
+        {
+          "path": "docs/rate-limiting.md",
+          "start": 14,
+          "end": 21,
+          "heading": "Behavior on exhaustion",
+          "score": 0.0756
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "What is the default token bucket size and refill rate for rate limiting?",
+      "expected": {
+        "path": "docs/rate-limiting.md",
+        "start": 7,
+        "end": 12
+      },
+      "retrieved": [
+        {
+          "path": "docs/rate-limiting.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Rate Limiting Policy",
+          "score": 0.2579
+        },
+        {
+          "path": "docs/testing-strategy.md",
+          "start": 30,
+          "end": 34,
+          "heading": "Rate limiter tests",
+          "score": 0.172
+        },
+        {
+          "path": "docs/incident-response.md",
+          "start": 18,
+          "end": 26,
+          "heading": "Rate limiter misconfiguration",
+          "score": 0.1641
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_3": false
+    },
+    {
+      "question": "What status code is returned when a client exceeds its rate limit?",
+      "expected": {
+        "path": "docs/rate-limiting.md",
+        "start": 14,
+        "end": 21
+      },
+      "retrieved": [
+        {
+          "path": "docs/rate-limiting.md",
+          "start": 14,
+          "end": 21,
+          "heading": "Behavior on exhaustion",
+          "score": 0.127
+        },
+        {
+          "path": "docs/auth.md",
+          "start": 32,
+          "end": 38,
+          "heading": "Token refresh",
+          "score": 0.1088
+        },
+        {
+          "path": "docs/incident-response.md",
+          "start": 7,
+          "end": 16,
+          "heading": "Payment gateway outage",
+          "score": 0.0759
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "Does the order creation endpoint have a stricter rate limit than the default bucket?",
+      "expected": {
+        "path": "docs/rate-limiting.md",
+        "start": 23,
+        "end": 28
+      },
+      "retrieved": [
+        {
+          "path": "docs/rate-limiting.md",
+          "start": 23,
+          "end": 28,
+          "heading": "Per-endpoint overrides",
+          "score": 0.3289
+        },
+        {
+          "path": "docs/incident-response.md",
+          "start": 18,
+          "end": 26,
+          "heading": "Rate limiter misconfiguration",
+          "score": 0.2741
+        },
+        {
+          "path": "docs/rate-limiting.md",
+          "start": 7,
+          "end": 12,
+          "heading": "Bucket parameters",
+          "score": 0.169
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "Why is in-process rate limiter state considered a known simplification?",
+      "expected": {
+        "path": "docs/rate-limiting.md",
+        "start": 30,
+        "end": 36
+      },
+      "retrieved": [
+        {
+          "path": "docs/rate-limiting.md",
+          "start": 30,
+          "end": 36,
+          "heading": "Distributed considerations",
+          "score": 0.2684
+        },
+        {
+          "path": "docs/rate-limiting.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Rate Limiting Policy",
+          "score": 0.1143
+        },
+        {
+          "path": "docs/incident-response.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Incident Response",
+          "score": 0.0974
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "What database index enforces the order idempotency guarantee at the storage layer?",
+      "expected": {
+        "path": "docs/database-schema.md",
+        "start": 26,
+        "end": 31
+      },
+      "retrieved": [
+        {
+          "path": "docs/database-schema.md",
+          "start": 26,
+          "end": 31,
+          "heading": "Indexing",
+          "score": 0.2315
+        },
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 7,
+          "end": 14,
+          "heading": "Authorization flow",
+          "score": 0.1166
+        },
+        {
+          "path": "docs/database-schema.md",
+          "start": 1,
+          "end": 7,
+          "heading": "Database Schema",
+          "score": 0.099
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "What columns does the orders table have?",
+      "expected": {
+        "path": "docs/database-schema.md",
+        "start": 9,
+        "end": 17
+      },
+      "retrieved": [
+        {
+          "path": "docs/database-schema.md",
+          "start": 9,
+          "end": 17,
+          "heading": "orders table",
+          "score": 0.207
+        },
+        {
+          "path": "docs/database-schema.md",
+          "start": 26,
+          "end": 31,
+          "heading": "Indexing",
+          "score": 0.1845
+        },
+        {
+          "path": "docs/architecture-overview.md",
+          "start": 31,
+          "end": 37,
+          "heading": "Data flow",
+          "score": 0.1542
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "How should on-call engineers respond to a Meridian Pay outage?",
+      "expected": {
+        "path": "docs/incident-response.md",
+        "start": 7,
+        "end": 16
+      },
+      "retrieved": [
+        {
+          "path": "docs/incident-response.md",
+          "start": 7,
+          "end": 16,
+          "heading": "Payment gateway outage",
+          "score": 0.2959
+        },
+        {
+          "path": "docs/incident-response.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Incident Response",
+          "score": 0.2331
+        },
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Payment Gateway",
+          "score": 0.1728
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "What severity is assigned to an incident where a customer was double-charged?",
+      "expected": {
+        "path": "docs/incident-response.md",
+        "start": 28,
+        "end": 34
+      },
+      "retrieved": [
+        {
+          "path": "docs/incident-response.md",
+          "start": 28,
+          "end": 34,
+          "heading": "Escalation",
+          "score": 0.2472
+        },
+        {
+          "path": "docs/testing-strategy.md",
+          "start": 14,
+          "end": 20,
+          "heading": "Idempotency tests",
+          "score": 0.145
+        },
+        {
+          "path": "docs/incident-response.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Incident Response",
+          "score": 0.1096
+        }
+      ],
+      "hit_at_1": true,
+      "hit_at_3": true
+    },
+    {
+      "question": "How is the payment gateway client tested without making real network calls?",
+      "expected": {
+        "path": "docs/testing-strategy.md",
+        "start": 22,
+        "end": 28
+      },
+      "retrieved": [
+        {
+          "path": "docs/payment-gateway.md",
+          "start": 1,
+          "end": 5,
+          "heading": "Payment Gateway",
+          "score": 0.3147
+        },
+        {
+          "path": "docs/testing-strategy.md",
+          "start": 7,
+          "end": 12,
+          "heading": "Unit tests",
+          "score": 0.2385
+        },
+        {
+          "path": "docs/testing-strategy.md",
+          "start": 30,
+          "end": 34,
+          "heading": "Rate limiter tests",
+          "score": 0.172
+        }
+      ],
+      "hit_at_1": false,
+      "hit_at_3": false
+    }
+  ]
+}

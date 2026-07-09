@@ -1,0 +1,122 @@
+[
+  {
+    "question": "What is the flat shipping fee and tax rate applied to an order?",
+    "expected_path": "docs/order-service.md",
+    "expected_start": 7,
+    "expected_end": 17
+  },
+  {
+    "question": "What are the four states an order can be in?",
+    "expected_path": "docs/order-service.md",
+    "expected_start": 19,
+    "expected_end": 26
+  },
+  {
+    "question": "How does the order service prevent double-charging a customer on retry?",
+    "expected_path": "docs/order-service.md",
+    "expected_start": 28,
+    "expected_end": 35
+  },
+  {
+    "question": "What happens to an order when the payment gateway declines the charge?",
+    "expected_path": "docs/order-service.md",
+    "expected_start": 37,
+    "expected_end": 44
+  },
+  {
+    "question": "How is the Meridian idempotency key derived during charge authorization?",
+    "expected_path": "docs/payment-gateway.md",
+    "expected_start": 7,
+    "expected_end": 14
+  },
+  {
+    "question": "How many times does the payment gateway client retry a failed charge and with what backoff?",
+    "expected_path": "docs/payment-gateway.md",
+    "expected_start": 16,
+    "expected_end": 22
+  },
+  {
+    "question": "How are incoming payment webhooks verified as authentic?",
+    "expected_path": "docs/payment-gateway.md",
+    "expected_start": 24,
+    "expected_end": 32
+  },
+  {
+    "question": "Can a partial refund be issued against a charge?",
+    "expected_path": "docs/payment-gateway.md",
+    "expected_start": 34,
+    "expected_end": 40
+  },
+  {
+    "question": "What four checks does the auth middleware perform on a bearer token?",
+    "expected_path": "docs/auth.md",
+    "expected_start": 14,
+    "expected_end": 21
+  },
+  {
+    "question": "What scope is required to issue a refund?",
+    "expected_path": "docs/auth.md",
+    "expected_start": 23,
+    "expected_end": 30
+  },
+  {
+    "question": "How do clients get a new access token before the old one expires?",
+    "expected_path": "docs/auth.md",
+    "expected_start": 32,
+    "expected_end": 38
+  },
+  {
+    "question": "What is the default token bucket size and refill rate for rate limiting?",
+    "expected_path": "docs/rate-limiting.md",
+    "expected_start": 7,
+    "expected_end": 12
+  },
+  {
+    "question": "What status code is returned when a client exceeds its rate limit?",
+    "expected_path": "docs/rate-limiting.md",
+    "expected_start": 14,
+    "expected_end": 21
+  },
+  {
+    "question": "Does the order creation endpoint have a stricter rate limit than the default bucket?",
+    "expected_path": "docs/rate-limiting.md",
+    "expected_start": 23,
+    "expected_end": 28
+  },
+  {
+    "question": "Why is in-process rate limiter state considered a known simplification?",
+    "expected_path": "docs/rate-limiting.md",
+    "expected_start": 30,
+    "expected_end": 36
+  },
+  {
+    "question": "What database index enforces the order idempotency guarantee at the storage layer?",
+    "expected_path": "docs/database-schema.md",
+    "expected_start": 26,
+    "expected_end": 31
+  },
+  {
+    "question": "What columns does the orders table have?",
+    "expected_path": "docs/database-schema.md",
+    "expected_start": 9,
+    "expected_end": 17
+  },
+  {
+    "question": "How should on-call engineers respond to a Meridian Pay outage?",
+    "expected_path": "docs/incident-response.md",
+    "expected_start": 7,
+    "expected_end": 16
+  },
+  {
+    "question": "What severity is assigned to an incident where a customer was double-charged?",
+    "expected_path": "docs/incident-response.md",
+    "expected_start": 28,
+    "expected_end": 34
+  },
+  {
+    "question": "How is the payment gateway client tested without making real network calls?",
+    "expected_path": "docs/testing-strategy.md",
+    "expected_start": 22,
+    "expected_end": 28
+  }
+]

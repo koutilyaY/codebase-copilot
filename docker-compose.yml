@@ -1,0 +1,28 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Defaults keep the service fully offline: no REDIS_URL means the
+      # in-memory cache is used, and ANSWER_GENERATOR is unset so the
+      # extractive generator is used and no Azure OpenAI credentials are
+      # required. Uncomment the block below to point at the redis service
+      # instead of the in-memory cache.
+      # REDIS_URL: redis://redis:6379/0
+      LOG_LEVEL: INFO
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+  # Optional: caching retrieval results in Redis instead of in-process
+  # memory. Not required for the app to run -- see app/cache/ for the
+  # interface and in-memory fallback.
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    profiles:
+      - redis
